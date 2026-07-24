@@ -1,0 +1,33 @@
+[package]
+name = "docforge"
+version = "0.1.0"
+description = "Privacy-first document processing toolkit that runs entirely offline."
+authors = ["you"]
+edition = "2021"
+
+[lib]
+name = "docforge_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = [] }
+tauri-plugin-dialog = "2"
+tauri-plugin-fs = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+
+# --- document processing crates for the roadmap (PDF/DOCX <-> Markdown, OCR) ---
+lopdf = "0.32"          # low-level PDF read/write
+pdf-extract = "0.7"      # PDF text extraction
+docx-rs = "0.4"          # DOCX read/write
+pulldown-cmark = "0.11"  # Markdown parsing
+notify = "6"             # filesystem watcher (Folder Watcher feature)
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = "s"

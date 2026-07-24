@@ -1,0 +1,21 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html,
+  body {
+    font-family: "Inter", ui-sans-serif, system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  /* Dashed drop-zone border used across Home / Batch / Merge screens */
+  .drop-zone-idle {
+    border: 2px dashed #cbd5e1;
+  }
+  .drop-zone-active {
+    border: 2px solid #bb0214;
+    background-color: rgba(187, 2, 20, 0.04);
+  }
+}
